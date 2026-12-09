@@ -4,6 +4,24 @@ Personal envelope-budgeting app for one user. Income is split into budgets ("pli
 
 All code changes are made by AI agents. Keep things explicit, typed and tested.
 
+## Start here
+
+1. **`docs/STATUS.md`**: where we stopped and what comes next. Read it first in every session; update it at the end.
+2. The plan: GitHub issues labelled `felie` (one per slice) and the Project board "Mit Wallet".
+
+| Doc | What |
+|---|---|
+| `docs/STATUS.md` | Current state, slice table, next step, open problems |
+| `docs/budget-system.md` | The budgeting spec, taken from the owner's spreadsheet |
+| `docs/decisions.md` | Decision log, with the reason for each decision |
+
+| Skill (`.claude/skills/`) | Load when |
+|---|---|
+| `mit-wallet-working-in-slices` | Starting or ending a session, branches, PRs, issues, STATUS |
+| `mit-wallet-modeling-budgets` | Any budget, money, currency logic or budget-related schema |
+| `mit-wallet-building-ui` | Any page, component or styling in `apps/web` |
+| `mit-wallet-operating-infrastructure` | Supabase, Vercel, CI, env vars, local stack, users |
+
 ## Layout
 
 | Path | What |
@@ -15,7 +33,7 @@ All code changes are made by AI agents. Keep things explicit, typed and tested.
 
 ## Rules
 
-- **Node 26** (`.nvmrc`), **pnpm** workspaces. Run `nvm use` first.
+- **Node 26** (`.nvmrc`), **pnpm** workspaces. Run `fnm use` (owner) or `nvm use` (agent) first.
 - **Money is integer minor units** (øre). Never floats for amounts. Use `toMinor` / `toMajor` from the engine.
 - **Budget logic lives only in `packages/budget-engine`**, never in components or SQL. Every rule gets a test; prefer golden tests built from the spreadsheet.
 - **Main currency is DKK.** Other currencies (MDL, USD, RON) are stored with their own currency code plus the FX rate used.
@@ -37,6 +55,9 @@ pnpm db:reset            # re-apply migrations + seed locally
 pnpm user:create <email> <password>
 ```
 
-## Style
+## Never
 
-Visual rules (neutral palette, tokens, cards, typography): `.claude/skills/mit-wallet-style.md`. Its "Page Shell" section is outdated; the current shell is `apps/web/src/app/(app)/layout.tsx`.
+- Merge a PR. The owner merges.
+- Commit the spreadsheet, bank data or `.env*` files (except `.env.example`). The repo is public.
+- Print the Supabase secret key or ask for passwords in chat.
+- Run `supabase config push` against production without a diff (see the infrastructure skill).
