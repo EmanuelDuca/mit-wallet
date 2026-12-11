@@ -6,7 +6,7 @@
 
 **Felia 1 (machete) e în review** pe branch-ul `slice-1-mockups`: Acasă, Bugete, Înregistrări (cu adăugare rapidă), Venit nou → împărțire, Conturi. Totul pe date fictive din `apps/web/src/lib/mock-data.ts`. Nimic nu se salvează încă.
 
-**Următorul pas:** proprietarul verifică PR-ul pe telefon (maparea categoriilor Wallet → bugete e confirmată, în afară de House și Life events). Ajustările se fac pe același branch; după merge urmează felia 2 ([#4](https://github.com/EmanuelDuca/mit-wallet/issues/4)).
+**Următorul pas:** proprietarul verifică PR-ul pe telefon (maparea categoriilor Wallet → bugete e confirmată integral). Ajustările se fac pe același branch; după merge urmează felia 2 ([#4](https://github.com/EmanuelDuca/mit-wallet/issues/4)).
 
 ## Planul
 

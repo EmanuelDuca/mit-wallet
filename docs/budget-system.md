@@ -64,13 +64,13 @@ Fiecare categorie trage dintr-un singur sub-buget. Confirmat de proprietar pe 20
 
 | Sub-buget | Categorii Wallet |
 |---|---|
-| Chirie | Rent, Housing, Energy/Utilities, Phone |
+| Chirie (cheltuieli pe casă) | Rent, Housing, House, Energy/Utilities, Phone |
 | Transport | Public transport, Transport, Transportation, Taxi, Car |
 | Cumpărături | Cumparaturi, Magazin, Groceries, Food, Cantina/Restaurant, Subscription |
 | Haine | Shopping |
 | Medicină (și frumusețe) | Health, Health care, Drug-store, Frezerie, Wellness/beauty |
 | Educație | Education, Advisory (IDA) |
-| Distracție | Distractii, Travel, Long trip, Holiday/trips, Bar/cafe |
+| Distracție | Distractii, Travel, Long trip, Holiday/trips, Bar/cafe, Life events |
 | C.E. Cheltuieli | Altele, Others, Charges/Fees, Unknown expense, Maintenance |
 | Zecime | Zecime, Donation, Charity |
 | Daruri | Daruri |
@@ -78,4 +78,4 @@ Fiecare categorie trage dintr-un singur sub-buget. Confirmat de proprietar pe 20
 | Backup | Savings |
 | Fond de investiții | Investment(s), Financial investments, Realty (investiții în apartament) |
 
-`Transfer, withdraw` înseamnă transfer între conturi, nu cheltuială. `Salary` și `Income` sunt venituri. `SU` e bursa (SU), tot venit: sursa `Bursa`, care contează la Zecime. Neclasificate încă: House, Life events, C.E.Cheltuieli (probabil C.E. Cheltuieli). Importul (felia 4) folosește această mapare.
+`Transfer, withdraw` înseamnă transfer între conturi, nu cheltuială. `Salary` și `Income` sunt venituri. `SU` e bursa (SU), tot venit: sursa `Bursa`, care contează la Zecime. Categoria `C.E.Cheltuieli` din Wallet merge la bugetul C.E. Cheltuieli. Importul (felia 4) folosește această mapare.
