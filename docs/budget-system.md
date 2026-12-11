@@ -53,3 +53,29 @@ Unde stau fizic banii: **Lunar**, **Revolut**, **Cash** (DKK), **MDL** (Moldova)
 
 Februarie 2026: venit **22 810,38 DKK**, procente Necesități 50 · Educație 5 · Distracție 4 · C.E. 10 · Donații 6 · Investiții 25 →
 Necesități 11 405,19 · Educație 1 140,519 · Distracție 912,4152 · C.E. 2 281,038 · Donații 1 368,6228 · Investiții 5 702,595.
+
+## Categoriile din Wallet → bugete
+
+Exportul BudgetBakers Wallet (`wallet_records.xlsx`, doar local, nu se pune în repo) are ~2 500 de înregistrări din 2023 până în 2026. Câmpurile sunt `account, category, currency, amount, type, payment_type, note, date, transfer, payee, labels`.
+
+Conturi: Revolut-DKK, Lunar, MDL-Cash, Victoriabank (MDL), Revolut-Travel, Cash, Datornici. Valute: DKK și MDL.
+
+Fiecare categorie trage dintr-un singur sub-buget. Confirmat de proprietar pe 2026-12-11:
+
+| Sub-buget | Categorii Wallet |
+|---|---|
+| Chirie | Rent, Housing, Energy/Utilities, Phone |
+| Transport | Public transport, Transport, Transportation, Taxi, Car |
+| Cumpărături | Cumparaturi, Magazin, Groceries, Food, Cantina/Restaurant, Subscription |
+| Haine | Shopping |
+| Medicină (și frumusețe) | Health, Health care, Drug-store, Frezerie, Wellness/beauty |
+| Educație | Education, Advisory (IDA) |
+| Distracție | Distractii, Travel, Long trip, Holiday/trips, Bar/cafe |
+| C.E. Cheltuieli | Altele, Others, Charges/Fees, Unknown expense, Maintenance |
+| Zecime | Zecime, Donation, Charity |
+| Daruri | Daruri |
+| Cadouri | Gifts, Gifts/joy |
+| Backup | Savings |
+| Fond de investiții | Investment(s), Financial investments, Realty (investiții în apartament) |
+
+`Transfer, withdraw` înseamnă transfer între conturi, nu cheltuială. `Salary` și `Income` sunt venituri. `SU` e bursa (SU), tot venit: sursa `Bursa`, care contează la Zecime. Neclasificate încă: House, Life events, C.E.Cheltuieli (probabil C.E. Cheltuieli). Importul (felia 4) folosește această mapare.
