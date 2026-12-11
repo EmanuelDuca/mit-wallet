@@ -312,3 +312,33 @@ export const TOTAL_IN_ACCOUNTS: Minor = ACCOUNTS.reduce((s, a) => s + accountInM
 export const RECONCILIATION_DIFF: Minor = TOTAL_IN_ACCOUNTS - TOTAL_IN_BUDGETS;
 
 export const OVERSPENT = FIGURES.flatMap((e) => (e.children.length ? e.children : [e])).filter((e) => e.remaining < 0);
+
+// ---------------------------------------------------------------------------
+// Spending breakdown for the drill-down chart: budget → sub-budget → category.
+
+export type SpendNode = { id: string; name: string; spent: Minor; children: SpendNode[] };
+
+function categoryNodes(leafId: string): SpendNode[] {
+  const byCategory = new Map<string, Minor>();
+  for (const r of RECORDS) {
+    if (r.type !== "expense" || !r.category || CATEGORY_ENVELOPE[r.category] !== leafId) continue;
+    byCategory.set(r.category, (byCategory.get(r.category) ?? 0) + r.amount);
+  }
+  return [...byCategory].map(([name, spent]) => ({ id: `${leafId}:${name}`, name, spent, children: [] }));
+}
+
+function withSpent(id: string, name: string, children: SpendNode[]): SpendNode {
+  return { id, name, spent: children.reduce((s, c) => s + c.spent, 0), children };
+}
+
+export const SPENDING_TREE: SpendNode = withSpent(
+  "all",
+  "Toate bugetele",
+  ENVELOPES.map((e) =>
+    withSpent(
+      e.id,
+      e.name,
+      e.children ? e.children.map((c) => withSpent(c.id, c.name, categoryNodes(c.id))) : categoryNodes(e.id),
+    ),
+  ),
+);

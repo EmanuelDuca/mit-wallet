@@ -1,6 +1,7 @@
 import { ChevronRight, HandCoins } from "lucide-react";
 import Link from "next/link";
 import { ReconciliationCard } from "@/components/accounts/reconciliation-card";
+import { SpendingDonut } from "@/components/analysis/spending-donut";
 import { PageHeader } from "@/components/layout/page-header";
 import { Amount } from "@/components/money/amount";
 import { AddRecordDrawer } from "@/components/records/add-record-drawer";
@@ -8,7 +9,7 @@ import { RecordRow } from "@/components/records/record-row";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatMonth } from "@/lib/format";
-import { MOCK_MONTH, MONTH_SUMMARY, OVERSPENT, RECORDS } from "@/lib/mock-data";
+import { MOCK_MONTH, MONTH_SUMMARY, OVERSPENT, RECORDS, SPENDING_TREE } from "@/lib/mock-data";
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
@@ -29,6 +30,15 @@ export default function HomePage() {
           <Stat label="Venit" value={MONTH_SUMMARY.income} />
           <Stat label="Cheltuit" value={MONTH_SUMMARY.spent} />
           <Stat label="Rămas" value={MONTH_SUMMARY.remaining} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Unde s-au dus banii</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <SpendingDonut tree={SPENDING_TREE} />
         </CardContent>
       </Card>
 
