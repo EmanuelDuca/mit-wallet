@@ -11,6 +11,7 @@
  * consistent numbers. Slice 3 moves this logic into packages/budget-engine with tests.
  */
 import { allocateIncome, convert, toMinor, type Minor } from "@mit-wallet/budget-engine";
+import { addMonths, monthsBetween } from "@/lib/period";
 
 export const MOCK_MONTH = "2026-12";
 export const MAIN_CURRENCY = "DKK";
@@ -224,11 +225,114 @@ export const RECORDS: MoneyRecord[] = [
 ];
 
 // ---------------------------------------------------------------------------
+// Invented history for the months before the mock month, so periods and years
+// can be compared. Deterministic: the same numbers on every render.
+
+export const FIRST_MONTH = "2025-01";
+
+function mulberry32(seed: number) {
+  return () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** [category, typical amount, times per month, chance the month has it, account] */
+const MONTHLY_PATTERN: [string, number, number, number, string][] = [
+  ["Chirie", 5200, 1, 1, "lunar"],
+  ["Energie, utilități", 460, 1, 1, "lunar"],
+  ["Telefon", 299, 1, 1, "lunar"],
+  ["Cumpărături", 330, 5, 1, "revolut-dkk"],
+  ["Magazin", 240, 3, 1, "revolut-dkk"],
+  ["Cantină / Restaurant", 52, 6, 1, "lunar"],
+  ["Abonamente", 89, 1, 1, "lunar"],
+  ["Transport public", 24, 6, 1, "revolut-dkk"],
+  ["Taxi", 120, 1, 0.3, "revolut-dkk"],
+  ["Haine", 420, 1, 0.5, "lunar"],
+  ["Frizerie", 230, 1, 0.5, "cash"],
+  ["Sănătate", 320, 1, 0.3, "lunar"],
+  ["Educație", 880, 1, 0.25, "revolut-dkk"],
+  ["Distracții", 190, 2, 0.8, "lunar"],
+  ["Călătorii", 1600, 1, 0.25, "revolut-travel"],
+  ["Evenimente din viață", 600, 1, 0.1, "lunar"],
+  ["Altele", 220, 1, 0.4, "lunar"],
+  ["Zecime", 1500, 1, 1, "lunar"],
+  ["Daruri", 300, 1, 0.5, "lunar"],
+  ["Cadouri", 350, 1, 0.4, "lunar"],
+  ["Economii", 500, 1, 1, "lunar"],
+  ["Investiții", 2200, 1, 1, "lunar"],
+];
+
+function generateHistory(): MoneyRecord[] {
+  const out: MoneyRecord[] = [];
+  const rand = mulberry32(2026);
+  const vary = (amount: number) => Math.round(amount * (0.7 + rand() * 0.6) * 100) / 100;
+  const day = () => String(1 + Math.floor(rand() * 28)).padStart(2, "0");
+  for (let month = FIRST_MONTH; month < MOCK_MONTH; month = addMonths(month, 1)) {
+    const salary = month < "2026-01" ? 20141 : 21380;
+    const push = (r: Omit<MoneyRecord, "id" | "currency">) =>
+      out.push({ ...r, id: `h${out.length + 1}`, currency: "DKK", amount: r.amount });
+    push({ date: `${month}-01T08:00`, type: "income", amount: toMinor(salary), accountId: "lunar", category: "Salariu", payee: "Angajator" });
+    if (rand() < 0.3) {
+      push({ date: `${month}-05T08:00`, type: "income", amount: toMinor(1200), accountId: "lunar", category: "Bursă (SU)", payee: "SU" });
+    }
+    for (const [category, base, times, chance, accountId] of MONTHLY_PATTERN) {
+      if (rand() > chance) continue;
+      for (let i = 0; i < times; i++) {
+        const fixed = category === "Chirie" || category === "Zecime" || category === "Economii";
+        push({
+          date: `${month}-${fixed ? "01" : day()}T12:00`,
+          type: "expense",
+          amount: toMinor(fixed ? base : vary(base)),
+          accountId,
+          category,
+        });
+      }
+    }
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** Every record, newest first: invented history plus the hand-written mock month. */
+export const ALL_RECORDS: MoneyRecord[] = [...RECORDS, ...generateHistory()];
+
+/** Records whose month is between `from` and `to` (YYYY-MM, inclusive). */
+export function recordsBetween(from: string, to: string) {
+  return ALL_RECORDS.filter((r) => {
+    const m = r.date.slice(0, 7);
+    return m >= from && m <= to;
+  });
+}
+
+const sumOf = (records: MoneyRecord[], type: RecordType) =>
+  records.filter((r) => r.type === type).reduce((s, r) => s + r.amount, 0);
+
+export function summarize(records: MoneyRecord[]) {
+  const income = sumOf(records, "income");
+  const spent = sumOf(records, "expense");
+  return { income, spent, remaining: income - spent };
+}
+
+export type PeriodTotals = { key: string; income: Minor; spent: Minor };
+
+export function monthlyTotals(from: string, to: string): PeriodTotals[] {
+  return monthsBetween(from, to).map((m) => ({ key: m, ...summarize(recordsBetween(m, m)) }));
+}
+
+export function yearlyTotals(): PeriodTotals[] {
+  const years = [...new Set(ALL_RECORDS.map((r) => r.date.slice(0, 4)))].sort();
+  return years.map((y) => ({ key: y, ...summarize(recordsBetween(`${y}-01`, `${y}-12`)) }));
+}
+
+// ---------------------------------------------------------------------------
 // Month figures (stand-ins until slice 3).
 
-export const INCOME: Minor = RECORDS.filter((r) => r.type === "income").reduce((s, r) => s + r.amount, 0);
+export const INCOME: Minor = sumOf(RECORDS, "income");
 
-/** Balance of each leaf envelope at the start of the month (invented). */
+/** Balance of each leaf envelope at the start of the mock month (invented). */
 const CARRIED_IN: Record<string, number> = {
   chirie: 1820,
   transport: 410.3,
@@ -260,87 +364,76 @@ export type EnvelopeFigures = {
   children: EnvelopeFigures[];
 };
 
-function spentOn(leafId: string): Minor {
-  return RECORDS.filter((r) => r.type === "expense" && r.category && CATEGORY_ENVELOPE[r.category] === leafId).reduce(
-    (s, r) => s + r.amount,
-    0,
-  );
+function spentOn(records: MoneyRecord[], leafId: string): Minor {
+  return records
+    .filter((r) => r.type === "expense" && r.category && CATEGORY_ENVELOPE[r.category] === leafId)
+    .reduce((s, r) => s + r.amount, 0);
 }
 
-function leafFigures(def: EnvelopeDef, allocated: Minor): EnvelopeFigures {
-  const spent = spentOn(def.id);
-  const carriedIn = toMinor(CARRIED_IN[def.id] ?? 0);
-  const remaining = allocated - spent;
-  return { id: def.id, name: def.name, bp: def.bp, allocated, spent, remaining, carriedIn, balance: carriedIn + remaining, children: [] };
-}
-
-export function computeFigures(income: Minor): EnvelopeFigures[] {
+/** Allocation of the month's income and spending per envelope, for one month's records. */
+export function computeFigures(records: MoneyRecord[], withCarried = false): EnvelopeFigures[] {
+  const income = sumOf(records, "income");
+  const leaf = (def: EnvelopeDef, allocated: Minor): EnvelopeFigures => {
+    const spent = spentOn(records, def.id);
+    const carriedIn = withCarried ? toMinor(CARRIED_IN[def.id] ?? 0) : 0;
+    const remaining = allocated - spent;
+    return { id: def.id, name: def.name, bp: def.bp, allocated, spent, remaining, carriedIn, balance: carriedIn + remaining, children: [] };
+  };
   const level1 = allocateIncome(income, Object.fromEntries(ENVELOPES.map((e) => [e.id, e.bp])));
   return ENVELOPES.map((def) => {
     const allocated = level1[def.id] ?? 0;
-    if (!def.children) return leafFigures(def, allocated);
+    if (!def.children) return leaf(def, allocated);
     const split = allocateIncome(allocated, Object.fromEntries(def.children.map((c) => [c.id, c.bp])));
-    const children = def.children.map((c) => leafFigures(c, split[c.id] ?? 0));
-    const sum = (k: "spent" | "carriedIn") => children.reduce((s, c) => s + c[k], 0);
-    const spent = sum("spent");
-    const carriedIn = sum("carriedIn");
-    return {
-      id: def.id,
-      name: def.name,
-      bp: def.bp,
-      allocated,
-      spent,
-      remaining: allocated - spent,
-      carriedIn,
-      balance: carriedIn + allocated - spent,
-      children,
-    };
+    const children = def.children.map((c) => leaf(c, split[c.id] ?? 0));
+    const spent = children.reduce((s, c) => s + c.spent, 0);
+    const carriedIn = children.reduce((s, c) => s + c.carriedIn, 0);
+    return { id: def.id, name: def.name, bp: def.bp, allocated, spent, remaining: allocated - spent, carriedIn, balance: carriedIn + allocated - spent, children };
   });
 }
 
-export const FIGURES = computeFigures(INCOME);
+export const FIGURES = computeFigures(RECORDS, true);
 
-export const MONTH_SUMMARY = {
-  income: INCOME,
-  spent: FIGURES.reduce((s, e) => s + e.spent, 0),
-  get remaining() {
-    return this.income - this.spent;
-  },
-};
+export const MONTH_SUMMARY = summarize(RECORDS);
 
 export const TOTAL_IN_BUDGETS: Minor = FIGURES.reduce((s, e) => s + e.balance, 0);
 export const TOTAL_IN_ACCOUNTS: Minor = ACCOUNTS.reduce((s, a) => s + accountInMain(a), 0);
 /** Positive: more money on accounts than in budgets. */
 export const RECONCILIATION_DIFF: Minor = TOTAL_IN_ACCOUNTS - TOTAL_IN_BUDGETS;
 
-export const OVERSPENT = FIGURES.flatMap((e) => (e.children.length ? e.children : [e])).filter((e) => e.remaining < 0);
+/** Sub-budgets that spent more than their share of one month's income. */
+export function overspentIn(month: string) {
+  return computeFigures(recordsBetween(month, month))
+    .flatMap((e) => (e.children.length ? e.children : [e]))
+    .filter((e) => e.remaining < 0);
+}
 
 // ---------------------------------------------------------------------------
 // Spending breakdown for the drill-down chart: budget → sub-budget → category.
 
 export type SpendNode = { id: string; name: string; spent: Minor; children: SpendNode[] };
 
-function categoryNodes(leafId: string): SpendNode[] {
-  const byCategory = new Map<string, Minor>();
-  for (const r of RECORDS) {
-    if (r.type !== "expense" || !r.category || CATEGORY_ENVELOPE[r.category] !== leafId) continue;
-    byCategory.set(r.category, (byCategory.get(r.category) ?? 0) + r.amount);
-  }
-  return [...byCategory].map(([name, spent]) => ({ id: `${leafId}:${name}`, name, spent, children: [] }));
-}
-
 function withSpent(id: string, name: string, children: SpendNode[]): SpendNode {
   return { id, name, spent: children.reduce((s, c) => s + c.spent, 0), children };
 }
 
-export const SPENDING_TREE: SpendNode = withSpent(
-  "all",
-  "Toate bugetele",
-  ENVELOPES.map((e) =>
-    withSpent(
-      e.id,
-      e.name,
-      e.children ? e.children.map((c) => withSpent(c.id, c.name, categoryNodes(c.id))) : categoryNodes(e.id),
+export function spendingTree(records: MoneyRecord[]): SpendNode {
+  const categoryNodes = (leafId: string): SpendNode[] => {
+    const byCategory = new Map<string, Minor>();
+    for (const r of records) {
+      if (r.type !== "expense" || !r.category || CATEGORY_ENVELOPE[r.category] !== leafId) continue;
+      byCategory.set(r.category, (byCategory.get(r.category) ?? 0) + r.amount);
+    }
+    return [...byCategory].map(([name, spent]) => ({ id: `${leafId}:${name}`, name, spent, children: [] }));
+  };
+  return withSpent(
+    "all",
+    "Toate bugetele",
+    ENVELOPES.map((e) =>
+      withSpent(
+        e.id,
+        e.name,
+        e.children ? e.children.map((c) => withSpent(c.id, c.name, categoryNodes(c.id))) : categoryNodes(e.id),
+      ),
     ),
-  ),
-);
+  );
+}

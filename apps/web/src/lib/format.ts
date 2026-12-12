@@ -40,3 +40,16 @@ export function formatMonth(yearMonth: string) {
 export function formatPercent(bp: number) {
   return `${(bp / 100).toLocaleString("ro-RO", { maximumFractionDigits: 2 })}%`;
 }
+
+/** "ian." for a "YYYY-MM" month. */
+export function formatMonthAbbr(yearMonth: string) {
+  return new Intl.DateTimeFormat("ro-RO", { month: "short" }).format(new Date(`${yearMonth}-01T12:00:00`));
+}
+
+/** "Decembrie 2026", "Anul 2026" or "mar. 2026 – aug. 2026". */
+export function formatPeriod(p: { kind: "month" | "year" | "range"; from: string; to: string }) {
+  if (p.kind === "month") return formatMonth(p.from);
+  if (p.kind === "year") return `Anul ${p.from.slice(0, 4)}`;
+  const short = (m: string) => `${formatMonthAbbr(m)} ${m.slice(0, 4)}`;
+  return p.from === p.to ? formatMonth(p.from) : `${short(p.from)} – ${short(p.to)}`;
+}
