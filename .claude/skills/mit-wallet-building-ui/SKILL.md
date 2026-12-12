@@ -1,6 +1,6 @@
 ---
 name: mit-wallet-building-ui
-description: Use when building, restyling or reviewing any page, screen, component or layout in mit-wallet's apps/web, adding shadcn components, or formatting amounts, dates and Romanian UI text.
+description: Use when building, restyling or reviewing any page, screen, component or layout in mit-wallet's apps/web, adding shadcn components, or formatting amounts, dates and UI text or translations.
 ---
 
 # Building UI
@@ -11,7 +11,7 @@ description: Use when building, restyling or reviewing any page, screen, compone
 - **Shadcn first.** Use `pnpm dlx shadcn@latest add <component>` (run in `apps/web`) before writing a component by hand. The style is `radix-vega` with the neutral base, so keep `components.json` as it is.
 - **Semantic tokens only**: `bg-background`, `text-foreground`, `text-muted-foreground`, `bg-muted`, `text-destructive`, `ring-foreground/10`. No raw palette colours (`text-gray-500`, `bg-blue-100`). Dark mode comes from the tokens.
 - **No brand accent colours.** The palette is neutral. The one meaningful colour is `text-destructive` for overspent budgets and negative balances.
-- **Romanian UI copy, English code.** Use correct diacritics (ă â î ș ț). Write labels as short nouns: "Bugete", "Înregistrări", "Rămas".
+- **English UI copy, never hard-coded.** Every user-facing string goes through the i18n catalog so other languages (Romanian first) can be added later. Write labels as short nouns: "Budgets", "Records", "Remaining". Budget and category names are user data, not UI copy.
 - **Pages stay Server Components.** Put interactivity in small `"use client"` children. Mutations go through Server Actions next to the route (`actions.ts`), as in `app/login/`.
 - **Data access** happens on the server through `@/lib/supabase/server` (`createClient()` per request). The browser client is only for realtime or client-only needs.
 
@@ -26,7 +26,7 @@ description: Use when building, restyling or reviewing any page, screen, compone
 
 - Amounts arrive as minor units with a currency. Format them with `Intl.NumberFormat("da-DK", { style: "currency", currency })` (for example "22.810,38 kr."). Never format floats you computed yourself.
 - Right-align amounts and use `tabular-nums`. Negative amounts and overspending get `text-destructive`. Positive amounts stay `text-foreground`, without green.
-- Dates use the `ro-RO` locale ("9 dec. 2026"). Month names are Romanian ("Februarie 2026").
+- Format dates and numbers with the user's locale from their settings, never a hard-coded one. Until settings exist, the defaults are English dates ("9 Dec 2026", "February 2026") and DKK amounts.
 
 ## Patterns
 
@@ -40,7 +40,7 @@ Budget row: name, spent/allocated, progress, remaining.
   </div>
   <Progress value={pct} className="h-2" />
   <p className={cn("text-xs tabular-nums", remaining < 0 ? "text-destructive" : "text-muted-foreground")}>
-    {remainingLabel} rămas
+    {remainingLabel} remaining
   </p>
 </div>
 ```

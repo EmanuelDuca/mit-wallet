@@ -1,6 +1,6 @@
 # Mit Wallet
 
-Personal envelope-budgeting app for one user. Income is split into budgets ("plicuri") by percentage, spending is drawn from those budgets, leftovers roll over, and the budget total is reconciled against the real accounts (Lunar, Revolut, cash). The spec is the owner's spreadsheet `CashFlow_2018_2026.xlsx`; the engine must reproduce its numbers.
+Envelope-budgeting app, multi-user by design (one user today: the owner). Income is split into budgets by percentage; spending is drawn from each month's operational budget; leftovers move into each line's consolidated budget; and the budget total is reconciled against the real accounts (Lunar, Revolut, cash). What the app must do is in `docs/user-stories.md`. The spec is the owner's spreadsheet `CashFlow_2018_2026.xlsx`; the engine must reproduce its numbers.
 
 All code changes are made by AI agents. Keep things explicit, typed and tested.
 
@@ -13,6 +13,7 @@ All code changes are made by AI agents. Keep things explicit, typed and tested.
 |---|---|
 | `docs/STATUS.md` | Current state, slice table, next step, open problems |
 | `docs/budget-system.md` | The budgeting spec, taken from the owner's spreadsheet |
+| `docs/user-stories.md` | What the app must do: user stories (US-x.y) with sources and priorities. Slices deliver stories. |
 | `docs/decisions.md` | Decision log, with the reason for each decision |
 
 | Skill (`.claude/skills/`) | Load when |
@@ -38,8 +39,8 @@ All code changes are made by AI agents. Keep things explicit, typed and tested.
 - **Budget logic lives only in `packages/budget-engine`**, never in components or SQL. Every rule gets a test; prefer golden tests built from the spreadsheet.
 - **Main currency is DKK.** Other currencies (MDL, USD, RON) are stored with their own currency code plus the FX rate used.
 - **Mobile first.** Every screen must work at 390 px wide before desktop. Bottom nav on phones, sidebar from `md` up.
-- **UI text is Romanian**, code and identifiers are English.
-- **Single user.** Public sign-up is disabled; create the user with `pnpm user:create`. Every table still has `user_id` and row-level security.
+- **UI text is English and goes through the i18n catalog**, never hard-coded, so other languages (Romanian first) can be added later. Code and identifiers are English. All docs, decisions, issues, PRs and commits are in English.
+- **Multi-user by design, one user for now.** Every table has `user_id` and row-level security; settings (currency, language, budget template) are per user. Public sign-up stays disabled; create users with `pnpm user:create`.
 - Secrets never go in `NEXT_PUBLIC_*` variables or the client bundle.
 - Work in vertical slices: migration → engine → server code → UI → test, one feature at a time.
 

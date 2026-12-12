@@ -5,13 +5,13 @@ description: Use when starting or ending a work session in mit-wallet, picking t
 
 # Working in slices
 
-The owner is the only user and the only reviewer. All code is written by AI agents. Work is planned as vertical **slices** (felii), each one a GitHub issue labelled `felie`.
+The owner is the only reviewer (and, for now, the only user). All code is written by AI agents. Work is planned as vertical **slices**, each one a GitHub issue labelled `felie` that names the user stories (`US-x.y` from `docs/user-stories.md`) it delivers.
 
 ## Start of session
 
 1. Read `docs/STATUS.md`: what is done, what is next, open problems.
 2. Check live state: `gh issue list --label felie --state all` and `git log --oneline -5 origin/main`. If STATUS disagrees with GitHub, GitHub wins. Fix STATUS.
-3. Tell the owner, in Romanian, in 3–5 lines: where we stopped and the proposed next step. Wait for a go before starting a new slice.
+3. Tell the owner in 3–5 lines: where we stopped and the proposed next step. Wait for a go before starting a new slice.
 
 ## During a slice
 
@@ -25,7 +25,7 @@ The owner is the only user and the only reviewer. All code is written by AI agen
 
 1. Open the PR into `main` with "Closes #<issue>" in the body. **The owner merges. Never merge yourself.**
 2. Merging to `main` deploys to production on Vercel automatically.
-3. After merge: update `docs/STATUS.md` (table + "Următorul pas") and add any new decision to `docs/decisions.md`. Docs-only updates may go straight to `main` when the owner has asked for that.
+3. After merge: update `docs/STATUS.md` (table + "Next step") and add any new decision to `docs/decisions.md`. Docs-only updates may go straight to `main` when the owner has asked for that.
 
 ## End of every session, even mid-slice
 
