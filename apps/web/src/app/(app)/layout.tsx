@@ -16,7 +16,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       </header>
       <div className="flex flex-1">
         <SideNav />
-        <main className="flex-1 p-4 pb-24 md:p-6 md:pb-6">{children}</main>
+        <main className="min-w-0 flex-1 p-4 pb-24 md:p-6 md:pb-6">
+          <div className="mx-auto max-w-4xl">{children}</div>
+        </main>
       </div>
       <BottomNav />
     </div>
