@@ -1,33 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-sans" });
+const schibsted = Schibsted_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "Mit Wallet",
-  description: "Bugetul personal: venituri, bugete și cheltuieli",
-  appleWebApp: { capable: true, title: "Mit Wallet", statusBarStyle: "default" },
+  description: t.app.description,
+  appleWebApp: { capable: true, title: "Mit Wallet", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#0b0c0e",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ro" className={cn("h-full antialiased font-sans", inter.variable)}>
+    <html lang="en" className={cn("dark h-full antialiased font-sans", schibsted.variable)}>
       <body className="min-h-full">
         {children}
-        <Toaster />
+        <Toaster theme="dark" position="bottom-center" mobileOffset={{ bottom: 96 }} />
       </body>
     </html>
   );

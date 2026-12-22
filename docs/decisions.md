@@ -4,6 +4,7 @@ Newest first. Every decision has its reason; change one only for a new reason.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-22 | **Visual direction A, "Night"**: near-black ground, charcoal widgets, a blue hero card, one colour per budget, font Schibsted Grotesk. Replaces the neutral palette without accent colours. Dark is the only theme for now. | The owner's choice out of three; closest to the Lunar app, whose look the owner likes. |
 | 2026-12-22 | **Design before features, directly in code.** Clickable screens with mock data in `apps/web`; no FigCraft or other canvas tool. | The agents write the code, so a separate design file would be built twice and drift. FigCraft is early alpha. |
 | 2026-12-22 | **The budget line is chosen per transaction; the category only suggests it.** (Q4) | In the spreadsheet the same category was charged to different lines. |
 | 2026-12-22 | **An expense is always saved, whatever the amount.** The form shows the line's remaining operational budget for the month and, next to it, its consolidated budget. Above the first: an info icon. Above the consolidated budget: a warning icon. (Q5) | Recording must never be blocked. The owner sees the negative line in Budgets and covers it there with budget corrections. |

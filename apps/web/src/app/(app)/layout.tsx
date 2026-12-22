@@ -1,24 +1,20 @@
-import { LogOut } from "lucide-react";
 import { BottomNav, SideNav } from "@/components/layout/app-nav";
-import { Button } from "@/components/ui/button";
-import { signOut } from "@/app/login/actions";
+import { RecordSheet } from "@/components/records/record-sheet";
+import { t } from "@/lib/i18n";
+import { MockStoreProvider } from "@/lib/mock-store";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur">
-        <span className="font-semibold">Mit Wallet</span>
-        <form action={signOut}>
-          <Button variant="ghost" size="icon" aria-label="Ieși din cont">
-            <LogOut className="size-4" />
-          </Button>
-        </form>
-      </header>
-      <div className="flex flex-1">
+    <MockStoreProvider>
+      <div className="flex min-h-dvh">
         <SideNav />
-        <main className="flex-1 p-4 pb-24 md:p-6 md:pb-6">{children}</main>
+        <main className="mx-auto w-full max-w-2xl min-w-0 flex-1 px-4 text-[15px] pt-[calc(1.25rem+env(safe-area-inset-top))] pb-28 md:pb-10">
+          {children}
+          <p className="px-1 pt-6 text-sm text-muted-foreground">{t.prototype}</p>
+        </main>
       </div>
       <BottomNav />
-    </div>
+      <RecordSheet />
+    </MockStoreProvider>
   );
 }

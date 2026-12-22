@@ -1,5 +1,5 @@
-import { PageHeader } from "@/components/layout/page-header";
+import { AccountsView } from "@/components/accounts/accounts-view";
 
-export default function Page() {
-  return <PageHeader title="Conturi" description="În curând" />;
+export default function AccountsPage() {
+  return <AccountsView />;
 }

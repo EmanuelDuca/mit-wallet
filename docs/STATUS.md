@@ -8,12 +8,16 @@
 - The user stories are confirmed (`docs/user-stories.md`).
 - The specification review (`docs/reviews/2026-12-12-specification-review.md`) raised 19 questions. The 6 that shape the screens were answered on 2026-12-22 (`docs/decisions.md`). The other 13 are open and must be answered before the budget engine and the import.
 
+**Work in progress:** branch `design-foundation`, direction **A. Night** chosen by the owner.
+- **Works, with invented data in the browser's memory:** Home, Budgets, Add record (expense and income), Move money. Records and Accounts are simple lists. Data: `apps/web/src/lib/mock-data.ts` and `mock-store.tsx`; a refresh resets it.
+- **Engine:** `lineBalance`, `previewExpense`, `sumLines`, `parseAmount`, with tests.
+- **Not built yet:** period picker, account transfers, editing records, budget setup, close month, analysis, import, settings.
+- **Prototype limits:** only December 2026 dates; Tithe and the "remainder" rules are not applied.
+
 **Next step:**
-1. The owner picks a visual direction for Home and Budgets: A Night, B Day or C Envelopes ([canvas](https://claude.ai/artifact/TUU2hyv4YbhCsrMEUsxwbr), private to the owner). The owner likes Lunar's look; A is the closest to it. The figures are invented.
-2. The owner confirms the screen map (`docs/design/screens.md`).
-3. Record the choice in `docs/decisions.md` and update the `mit-wallet-building-ui` skill, which still says "no brand accent colours".
-4. Clickable prototype of the must-have screens in `apps/web`, with mock data and English texts through the i18n catalog.
-5. Re-cut the GitHub slices from the user stories, in English.
+1. The owner tries the prototype and confirms the screen map (`docs/design/screens.md`).
+2. Design the remaining must-have screens the same way.
+3. Re-cut the GitHub slices from the user stories, in English, then connect the screens to Supabase slice by slice.
 
 **Reference:** the first mockups are in the closed [PR #11](https://github.com/EmanuelDuca/mit-wallet/pull/11), branch `slice-1-mockups`.
 

@@ -1,5 +1,5 @@
-import { PageHeader } from "@/components/layout/page-header";
+import { BudgetsView } from "@/components/budgets/budgets-view";
 
-export default function Page() {
-  return <PageHeader title="Bugete" description="În curând" />;
+export default function BudgetsPage() {
+  return <BudgetsView />;
 }
