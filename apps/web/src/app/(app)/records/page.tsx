@@ -1,5 +1,5 @@
-import { PageHeader } from "@/components/layout/page-header";
+import { RecordsView } from "@/components/records/records-view";
 
-export default function Page() {
-  return <PageHeader title="Înregistrări" description="În curând" />;
+export default function RecordsPage() {
+  return <RecordsView />;
 }

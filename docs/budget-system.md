@@ -50,7 +50,7 @@ A budget line can have a spending limit. Going over it only shows a **warning on
 
 ## Where the money is (`Structura banilor`): reconciliation
 
-The money physically sits in **Lunar**, **Revolut**, **Cash** (DKK), **MDL** (Moldova) and **investments in USD**. The total of the consolidated budgets must equal the total on the accounts. A difference is a recording error to investigate.
+The money physically sits in **Lunar**, **Revolut**, **Cash** (DKK), **MDL** (Moldova) and **investments in USD**. The total of the consolidated budgets must equal the total on the accounts, not counting investments: those sit outside the budgets (decision of 2026-12-22). A difference is a recording error to investigate.
 
 ## Currencies
 
@@ -71,7 +71,7 @@ The BudgetBakers Wallet export (`wallet_records.xlsx`) is kept only locally and 
 - **Accounts:** Revolut-DKK, Lunar, MDL-Cash, Victoriabank (MDL), Revolut-Travel, Cash, Datornici (money others owe).
 - **Currencies:** DKK and MDL.
 
-Every category draws from exactly one sub-budget. The owner confirmed this mapping on 2026-12-11:
+Every category suggests one sub-budget by default; the owner can choose another line on any transaction (decision of 2026-12-22). The owner confirmed this default mapping on 2026-12-11:
 
 | Sub-budget | Wallet categories |
 |---|---|

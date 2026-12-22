@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { t } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
 
 export type LoginState = { error?: string };
@@ -11,7 +12,7 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
     email: String(formData.get("email") ?? ""),
     password: String(formData.get("password") ?? ""),
   });
-  if (error) return { error: "Email sau parolă greșită." };
+  if (error) return { error: t.login.failed };
   redirect("/");
 }
 

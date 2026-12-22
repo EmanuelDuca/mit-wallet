@@ -1,4 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { t } from "@/lib/i18n";
 import { LoginForm } from "./login-form";
 
 export default function LoginPage() {
@@ -7,7 +8,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>Mit Wallet</CardTitle>
-          <CardDescription>Intră în contul tău</CardDescription>
+          <CardDescription>{t.login.description}</CardDescription>
         </CardHeader>
         <CardContent>
           <LoginForm />

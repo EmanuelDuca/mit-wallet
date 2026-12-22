@@ -2,7 +2,7 @@
 
 What the app must do, from the user's point of view. The GitHub slices are built from these stories, and every slice issue names the stories it delivers (for example `US-4.4`).
 
-**Version:** v1, 2026-12-12, confirmed by the owner.
+**Version:** v1.1, 2026-12-22. v1 was confirmed by the owner on 2026-12-12; v1.1 adds US-3.8, US-3.9 and US-4.11 from the owner's answers.
 
 **Sources:**
 - **D**: "Project Description — CashFlow" (March 2023): functional requirements and the 11 original user stories.
@@ -49,6 +49,8 @@ What the app must do, from the user's point of view. The GitHub slices are built
 | US-3.3 | to edit, delete, search and filter records | mistakes are easy to fix | D | M |
 | US-3.4 | my own categories under each sub-budget (for example Canteen under Groceries, Barber under Health) | I keep the detail I am used to from Wallet | W, C | S |
 | US-3.5 | to adjust the exchange difference on a transaction in another currency by hand | the amount in my main currency matches what the bank charged | D | S |
+| US-3.8 | to choose the budget line on each expense, with the category only suggesting it | my budgets match how I actually decide | E, C | M |
+| US-3.9 | to see, while adding an expense, what the line has left this month and in its consolidated budget, with an info icon above the first and a warning icon above the second, and still be able to save | I know the effect without being blocked | C | M |
 
 ## 4. Budget process
 
@@ -63,6 +65,7 @@ What the app must do, from the user's point of view. The GitHub slices are built
 | US-4.7 | whatever the operational budget doesn't spend to move automatically into the line's **consolidated budget** (the piggy bank), and to see the total saved up on each line | budgets that aren't spent monthly (clothes, education) build up until needed | E, C | M |
 | US-4.8 | to move money between budget lines with an amount and a reason ("budget correction") | I can cover an overspend from another line | D, E | M |
 | US-4.9 | to set a spending limit on a budget line and see a **warning on that line** when I go over it, with no push and no messages | I notice in time that I am over | D, C | S |
+| US-4.11 | to close a month by hand, with a reminder in the app, and reopen it if needed | I can add forgotten records and check my accounts before the figures become final | C | M |
 
 ## 5. Reconciliation and currencies
 
@@ -104,7 +107,16 @@ What the app must do, from the user's point of view. The GitHub slices are built
 | Exchange rates | Automatic, from an API: the closing rate on the last day of the month, 12 per year per currency. |
 | Forecasts | A simulation of budget balances N months ahead, with constant income and a given spend per line. Comes later. |
 
+## Clarified with the owner (2026-12-22)
+
+| Question | Answer |
+|---|---|
+| Overspending | Always allowed. The owner covers a negative line in Budgets with corrections (US-4.8). |
+| Income month | The month of the transaction date. Changing the date moves the income to another month. |
+| Investments | Outside the budgets, in investment accounts. Buying one is spending on the Investments line. |
+
+IDs US-3.6, US-3.7 and US-4.10 are not used here: they are still proposals in `reviews/2026-12-12-specification-review.md`.
+
 ## To verify technically
 
 - **Exchange-rate source (US-5.2).** The API must cover every pair in use (DKK, MDL, USD, RON) and provide history back to 2018. Choose it before the reconciliation slice.
-- **The mockups in PR #11** have Romanian texts. They must move to English through the translation catalog.
