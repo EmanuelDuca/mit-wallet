@@ -195,6 +195,8 @@ Accounts in the budget perimeter (bank, cash, receivables) valued at rate r(t)
 
 ## 9. Open questions for the owner
 
+**Answered on 2026-12-22** (see `../decisions.md`): Q4, Q5, Q6, Q8, Q13, Q17. For Q8 the owner chose differently from the recommendation: no "budget month" field. The other questions are still open.
+
 Ordered by impact. A recommendation is given where the evidence supports one.
 
 | # | Question | Recommendation |

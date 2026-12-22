@@ -4,6 +4,13 @@ Newest first. Every decision has its reason; change one only for a new reason.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-22 | **Design before features, directly in code.** Clickable screens with mock data in `apps/web`; no FigCraft or other canvas tool. | The agents write the code, so a separate design file would be built twice and drift. FigCraft is early alpha. |
+| 2026-12-22 | **The budget line is chosen per transaction; the category only suggests it.** (Q4) | In the spreadsheet the same category was charged to different lines. |
+| 2026-12-22 | **An expense is always saved, whatever the amount.** The form shows the line's remaining operational budget for the month and, next to it, its consolidated budget. Above the first: an info icon. Above the consolidated budget: a warning icon. (Q5) | Recording must never be blocked. The owner sees the negative line in Budgets and covers it there with budget corrections. |
+| 2026-12-22 | **Income belongs to the month of its transaction date.** To count it in the next month, the owner changes the date. No separate "budget month" field. (Q8) | One date, one rule. |
+| 2026-12-22 | **Months are closed by hand**, with a reminder in the app. A closed month can be reopened. (Q13) | Time to add forgotten records and check the accounts first. |
+| 2026-12-22 | **Investments sit outside the budgets.** Buying one is spending on the Investments line; the holding appears in an investment account. Total capital adds both. (Q6) | It is how the spreadsheet works. |
+| 2026-12-22 | **PR #11 is closed and kept as a reference** (branch `slice-1-mockups`); the screens are designed again. (Q17) | It has Romanian texts and no operational/consolidated split. |
 | 2026-12-12 | **All documentation, decisions, issues and development are in English.** | The owner's request. One language for everything that is written down. |
 | 2026-12-12 | **Analysis before code.** User stories live in `docs/user-stories.md`; slices are re-cut from them. | Build the product from documented requirements, not assumptions. |
 | 2026-12-12 | UI in **English**, with every text in an **i18n catalog**. Replaces the 2026-12-09 Romanian UI decision. | Requirement from the 2023 project description. Other languages, Romanian first, can be added without code changes. |
