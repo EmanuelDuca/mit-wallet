@@ -9,10 +9,11 @@
 - The specification review (`docs/reviews/2026-12-12-specification-review.md`) raised 19 questions. The 6 that shape the screens were answered on 2026-12-22 (`docs/decisions.md`). The other 13 are open and must be answered before the budget engine and the import.
 
 **Next step:**
-1. Screen map: every screen and the main flows, from the must-have stories.
-2. Two or three visual directions for Home and Budgets at 390 px. The owner picks one.
-3. Clickable prototype of the must-have screens, with mock data and English texts through the i18n catalog.
-4. Re-cut the GitHub slices from the user stories, in English.
+1. The owner picks a visual direction for Home and Budgets: A Night, B Day or C Envelopes ([canvas](https://claude.ai/artifact/TUU2hyv4YbhCsrMEUsxwbr), private to the owner). The owner likes Lunar's look; A is the closest to it. The figures are invented.
+2. The owner confirms the screen map (`docs/design/screens.md`).
+3. Record the choice in `docs/decisions.md` and update the `mit-wallet-building-ui` skill, which still says "no brand accent colours".
+4. Clickable prototype of the must-have screens in `apps/web`, with mock data and English texts through the i18n catalog.
+5. Re-cut the GitHub slices from the user stories, in English.
 
 **Reference:** the first mockups are in the closed [PR #11](https://github.com/EmanuelDuca/mit-wallet/pull/11), branch `slice-1-mockups`.
 
